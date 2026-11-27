@@ -5,11 +5,11 @@
 function logChat(topic, kind){ if (window.gtag){ gtag('event', 'chat_question', {topic: topic, kind: kind, site: 'mahalo-pages'}); } }
 var QA = [
 { q:"営業時間・定休日は？", chip:"営業時間・定休日", a:"hair ID salon MAHALO（2階）は、受付9:00〜18:00、定休日は月曜です。elua Mahalo（1階・女性限定）は完全予約制で、水〜金10:00〜17:00、土日祝9:00〜18:00、定休日は月・火です。Eyes MAHALO（1階・まつげパーマ）は、対応時間7:30〜19:30（月〜土）で、日・祝は要相談です。" },
-{ q:"場所と駐車場は？", chip:"場所・駐車場", a:"松山市味酒町3-2-29、MAHALOビルです。古町駅から徒歩約3分、駐車場は3台あります。2階が hair ID salon MAHALO、1階に elua Mahalo・Eyes MAHALO・Lea Mahalo があります。" },
-{ q:"セレクト商品って何？", chip:"セレクト商品って？", a:"MAHALOセレクト商品は、お店で取り扱っている商品をまとめたページです。ラッシュアディクト、ReFa、オージュアなどがあります。商品の価格は店頭でご確認ください。このサイトの「セレクト商品」ページで一覧が見られます。" },
-{ q:"髪質診断って何？", chip:"髪質診断って？", a:"髪質診断は、いくつかの質問に答えると、あなたに合ったおすすめメニューとホームケアを提案するページです。このサイトの「髪質診断」からどうぞ。結果は、会員登録するとマイページに保存できるようになります（準備中）。" },
+{ q:"場所と駐車場は？", chip:"場所・駐車場", a:"松山市味酒町3-2-29、MAHALOビルです。古町駅から徒歩約3分。駐車場は3か所あります。店舗前に1台、契約駐車場は店舗の西側・道路の向かいで、向かいの駐車場10番（緑枠）と、古町駅方面の駐車場7番（緑枠）です。満車のときは近くのコインパーキングをご利用ください。場所は公式サイトの駐車場マップでも見られます：https://www.hair-mahalo.com/mahalo-1f" },
+{ q:"セレクト商品って何？", chip:"セレクト商品って？", a:"MAHALOセレクト商品は、お店で取り扱っている商品をまとめたページです。ラッシュアディクト、ReFa、オージュアなどがあります。商品の価格は店頭でご確認ください。このサイトの「セレクト商品」ページで一覧が見られます。一覧はこちら：https://momowari.github.io/MAHALO/select.html" },
+{ q:"髪質診断って何？", chip:"髪質診断って？", a:"髪質診断は、いくつかの質問に答えると、あなたに合ったおすすめメニューとホームケアを提案するページです。このサイトの「髪質診断」からどうぞ。結果は、会員登録するとマイページに保存できるようになります（準備中）。診断はこちら：https://momowari.github.io/MAHALO/diagnosis.html" },
 { q:"キラ水って何？", chip:"キラ水って何？", a:"煌水（キラ水）は、テラヘルツ機能水です。MAHALOの施術やヘッドスパで使っています。Eyes MAHALOでは、遠赤外線のキラ水とアイマスクを使う施術をしていて、温める施術ではありません。" },
-{ q:"予約のしかたは？", chip:"予約のしかた", a:"ご予約は、各店舗のページや店舗のLINEからが確実です。Eyes MAHALOの予約・空き確認は公式LINE（https://lin.ee/q8vBvt1）が一番早くて確実です。空き状況はここでは分からないので、直接ご確認ください。" },
+{ q:"予約のしかたは？", chip:"予約のしかた", a:"ご予約は、各店舗のページや店舗のLINEからが確実です。Eyes MAHALOの予約・空き確認は公式LINE（https://lin.ee/q8vBvt1）が一番早くて確実です。空き状況はここでは分からないので、直接ご確認ください。MAHALOのご予約はこちら：https://res.bins.jp/~mahalo/salon/" },
 { q:"料金の目安は？", chip:"料金の目安", a:"Eyes MAHALOは、遠赤外線まつげパーマ4,000円、根元メニュー3,000円です。美容室のメニュー料金と商品の価格は、公式サイト（https://www.hair-mahalo.com/）と店頭でご確認ください。ここでは分からない料金はお答えできません。" }
 ];
 var panel = document.getElementById('chat-panel');
@@ -24,7 +24,16 @@ document.getElementById('chat-close').addEventListener('click', function(){ setP
 var log = document.getElementById('chat-log');
 var chipsBox = document.getElementById('chips');
 function addMsg(text, who){
-  var d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = text; log.appendChild(d);
+  var d = document.createElement('div'); d.className = 'msg ' + who;
+  if (who === 'bot'){
+    var parts = text.split(/(https?:\/\/[^\s）)、。]+)/);
+    parts.forEach(function(p){
+      if (/^https?:\/\//.test(p)){
+        var a = document.createElement('a'); a.href = p; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p; d.appendChild(a);
+      } else if (p){ d.appendChild(document.createTextNode(p)); }
+    });
+  } else { d.textContent = text; }
+  log.appendChild(d);
   if (who === 'user' && chipsBox) chipsBox.style.display = 'none';
   log.scrollTop = log.scrollHeight; return d;
 }
