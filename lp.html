@@ -181,7 +181,7 @@
   <section class="band skills fade" id="strength" style="padding-top:30px">
     <p class="label">STRENGTH</p>
     <p class="big">髪の健康から、きれいは始まる。</p>
-    <p class="sub">hair ID salonの考え方は、その人自身にマッチする髪であることと、髪の等電帯（弱酸性）を大切にすること。この2つが土台です。</p>
+    <p class="sub concept">hair ID salonの考え方は、その人自身にマッチする髪であることと、髪の等電帯（弱酸性）を大切にすること。この2つが土台です。</p>
     <p class="sub">MAHALOの強みは、髪と頭皮を整える技術がそろっていることです。傷めないことを土台に、似合う髪へ。</p>
     <div class="skill-lines">
       <p><b>煌水（キラ水）</b> ― テラヘルツ機能水で、髪本来のツヤへ</p>
@@ -265,6 +265,7 @@
         return !els.some(function(o){ return o !== el && o.contains(el); });
       });
       els.forEach(function(el, i){
+        if(el.classList.contains('promise') || el.classList.contains('concept')) return;
         el.classList.add('rv');
         if(el.classList.contains('big') || el.classList.contains('main')) el.classList.add('rv-big');
         el.style.setProperty('--d', Math.min(i * 0.13, 0.9) + 's');
