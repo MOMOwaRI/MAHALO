@@ -11,13 +11,13 @@
   }
   function val(id){ var el = document.getElementById(id); return el ? el.value : ''; }
   var MENU = {
-    kirasui:  {name:'煌水（キラ水）トリートメント', why:'煌水（テラヘルツ機能水）を使い、髪の水分バランスを整える方向のケアです。パサつきやツヤ不足が気になる方に。'},
-    belle:    {name:'ベル・ジュバンス弱酸性 ヘッドスパ／弱酸性メニュー', why:'弱酸性美容法ベル・ジュバンスのメニューです。頭皮の状態が気になる方、髪と頭皮をいたわりたい方に。'},
-    aujua:    {name:'オージュア トリートメント', why:'悩みに合わせてラインを選べるオージュアのトリートメントです。今の髪の状態に合わせた提案ができます。'},
-    kaizen:   {name:'髪質改善トリートメント', why:'うねりや広がり、手触りの改善を目指すトリートメントです。'},
-    allergy:  {name:'抗アレルギーカラー', why:'カラーの刺激が気になる方のためのカラーです。「アレルギーでカラーを諦めないで」が合言葉です。'},
-    koso:     {name:'香草カラー', why:'髪と頭皮への負担に配慮したカラーメニューです。'},
-    headspa:  {name:'ヘッドスパ（煌水／ベル・ジュバンス／オージュア）', why:'頭皮のコンディションを整えるヘッドスパです。気分転換にもおすすめです。'}
+    kirasui:  {name:'煌水（キラ水）トリートメント', link:'menu.html#kirasui', why:'煌水（テラヘルツ機能水）を使い、髪の水分バランスを整える方向のケアです。パサつきやツヤ不足が気になる方に。'},
+    belle:    {name:'ベル・ジュバンス弱酸性 ヘッドスパ／弱酸性メニュー', link:'menu.html#belle', why:'弱酸性美容法ベル・ジュバンスのメニューです。頭皮の状態が気になる方、髪と頭皮をいたわりたい方に。'},
+    aujua:    {name:'オージュア トリートメント', link:'menu.html#aujua', why:'悩みに合わせてラインを選べるオージュアのトリートメントです。今の髪の状態に合わせた提案ができます。'},
+    kaizen:   {name:'髪質改善トリートメント', link:'menu.html#kaizen', why:'うねりや広がり、手触りの改善を目指すトリートメントです。'},
+    allergy:  {name:'抗アレルギーカラー', link:'menu.html#allergy', why:'カラーの刺激が気になる方のためのカラーです。「アレルギーでカラーを諦めないで」が合言葉です。'},
+    koso:     {name:'香草カラー', link:'menu.html#koso', why:'髪と頭皮への負担に配慮したカラーメニューです。'},
+    headspa:  {name:'ヘッドスパ（煌水／ベル・ジュバンス／オージュア）', link:'menu.html#headspa', why:'頭皮のコンディションを整えるヘッドスパです。気分転換にもおすすめです。'}
   };
   var CARE = {
     aujuaHome:{name:'オージュア ホームケアライン', link:'select.html#aujua', why:'お悩みに合わせたラインを、店頭でご相談のうえ選べます。'},
@@ -55,10 +55,53 @@
         '\n\n■ ホームケアのおすすめ\n' + cares.map(function(c){ return '★ ' + c.name + '\n　' + c.why; }).join('\n') +
         '\n\n商品の価格は店頭でご確認ください。メニューの詳しい内容は、お店で今の髪の状態を見てから一緒に決めましょう。';
       var d = add(html, 'result');
+      menus.forEach(function(m){
+        if(!m.link) return;
+        var a = document.createElement('a'); a.className = 'oc-link'; a.href = m.link; a.textContent = 'メニューで見る：' + m.name;
+        d.appendChild(document.createElement('br')); d.appendChild(a);
+      });
       cares.forEach(function(c){
         var a = document.createElement('a'); a.className = 'oc-link'; a.href = c.link; a.textContent = 'セレクト商品で見る：' + c.name;
         d.appendChild(document.createElement('br')); d.appendChild(a);
       });
+      // メニューを選んで、そのまま予約・相談へ
+      var pick = document.createElement('div');
+      pick.style.marginTop = '14px';
+      var pnote = document.createElement('div');
+      pnote.textContent = '予約・相談したいメニューは、タップで選べます（最初は全部選ばれています）：';
+      pnote.style.fontSize = '.85rem'; pnote.style.marginBottom = '4px';
+      pick.appendChild(pnote);
+      var selected = {};
+      menus.forEach(function(m){ selected[m.name] = true; });
+      var lineBtn = document.createElement('a');
+      lineBtn.className = 'oc-link'; lineBtn.target = '_blank'; lineBtn.rel = 'noopener';
+      lineBtn.textContent = '選んだメニューでLINE予約・相談する';
+      function refreshLine(){
+        var names = menus.filter(function(m){ return selected[m.name]; }).map(function(m){ return m.name; });
+        var txt = names.length ? ('髪質診断をしました。おすすめされた「' + names.join('」と「') + '」を、予約・相談したいです。') : '髪質診断をしました。メニューの予約・相談をお願いします。';
+        lineBtn.href = 'https://line.me/R/oaMessage/%40mahalo.hair/?' + encodeURIComponent(txt);
+      }
+      menus.forEach(function(m){
+        var t = document.createElement('a');
+        t.href = '#'; t.className = 'oc-link'; t.style.display = 'block'; t.style.margin = '2px 0';
+        t.textContent = '✓ ' + m.name;
+        t.addEventListener('click', function(ev){
+          ev.preventDefault();
+          selected[m.name] = !selected[m.name];
+          t.textContent = (selected[m.name] ? '✓ ' : '　') + m.name;
+          t.style.opacity = selected[m.name] ? '1' : '.45';
+          refreshLine();
+        });
+        pick.appendChild(t);
+      });
+      refreshLine();
+      pick.appendChild(document.createElement('br'));
+      pick.appendChild(lineBtn);
+      var telBtn = document.createElement('a');
+      telBtn.className = 'oc-link'; telBtn.href = 'tel:0899341455'; telBtn.textContent = 'タップで電話する';
+      pick.appendChild(document.createElement('br'));
+      pick.appendChild(telBtn);
+      d.appendChild(pick);
       var save = document.createElement('div');
       save.style.marginTop = '12px'; save.style.fontSize = '.85rem';
       d.appendChild(save);
